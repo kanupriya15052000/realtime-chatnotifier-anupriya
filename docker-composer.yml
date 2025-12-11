@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: rt_notifications
+    ports:
+      - '3306:3306'
+    volumes:
+      - dbdata:/var/lib/mysql
+
+  redis:
+    image: redis:7
+    ports:
+      - '6379:6379'
+
+  soketi:
+    image: quay.io/soketi/soketi:latest
+    command: ["soketi", "start", "--dev"]
+    ports:
+      - '6001:6001'
+      - '9601:9601'
+    environment:
+      - LOG_LEVEL=info
+
+volumes:
+  dbdata:
